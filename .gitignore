@@ -1,0 +1,13 @@
+# Node
+node_modules/
+build/
+
+# Java
+target/
+
+# Env
+.env
+
+# IDE
+.vscode/
+.idea/
