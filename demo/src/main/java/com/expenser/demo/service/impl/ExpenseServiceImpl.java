@@ -33,11 +33,13 @@ public class ExpenseServiceImpl implements ExpenseService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
+        String categoryName = dto.getCategory().trim().toLowerCase();
+
         Category category = categoryRepository
-                .findByName(dto.getCategory())
+                .findByNameIgnoreCase(categoryName)
                 .orElseGet(() -> {
                     Category newCategory = new Category();
-                    newCategory.setName(dto.getCategory());
+                    newCategory.setName(categoryName);
                     return categoryRepository.save(newCategory);
                 });
 

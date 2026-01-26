@@ -12,4 +12,6 @@ public interface DashboardService {
     DashboardDTO getDashboardData(Long userId);
 
     Map<String, Double> getCategoryWiseExpense(Long userId);
+
+    Map<String, Double> getCategoryWiseExpenseByDate(Long userId, java.time.LocalDate date);
 }

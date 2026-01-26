@@ -8,13 +8,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import java.time.LocalDate;
 
-import lombok.Getter;
-import lombok.Setter;
-
-
 @Entity
-@Getter
-@Setter
 public class Expense {
 
     @Id
@@ -31,4 +25,15 @@ public class Expense {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public Double getAmount() { return amount; }
+    public void setAmount(Double amount) { this.amount = amount; }
+    public LocalDate getDate() { return date; }
+    public void setDate(LocalDate date) { this.date = date; }
+    public Category getCategory() { return category; }
+    public void setCategory(Category category) { this.category = category; }
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
 }

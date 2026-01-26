@@ -7,9 +7,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.expenser.demo.dto.JwtResponse;
 import com.expenser.demo.dto.LoginRequestDTO;
 import com.expenser.demo.dto.SignupRequestDTO;
-import com.expenser.demo.dto.JwtResponse;
 import com.expenser.demo.service.AuthService;
 
 @RestController

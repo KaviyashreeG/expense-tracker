@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.expenser.demo.dto.ExpenseDTO;
 import com.expenser.demo.entity.Expense;
 import com.expenser.demo.service.ExpenseService;
+import com.expenser.demo.service.DashboardService;
 
 @RestController
 @RequestMapping("/api/expense")
@@ -25,6 +26,9 @@ public class ExpenseController {
 
     @Autowired
     private ExpenseService expenseService;
+
+    @Autowired
+    private DashboardService dashboardService;
 
     // ✅ Add expense
     @PostMapping("/{userId}")
@@ -60,15 +64,19 @@ public class ExpenseController {
 
     // ✅ Get category breakdown by date
     @GetMapping("/{userId}/category-by-date/{date}")
-    public ResponseEntity<Map<String, Double>> getCategoryExpenseByDate(
+    public ResponseEntity<Map<String, Object>> getCategoryExpenseByDate(
             @PathVariable Long userId,
             @PathVariable String date) {
 
         LocalDate localDate = LocalDate.parse(date);
-        Double totalExpense = expenseService.getTotalExpenseByDate(userId, localDate);
+        
+        // Use DashboardService to get the breakdown
+        Map<String, Double> categoryData = dashboardService.getCategoryWiseExpenseByDate(userId, localDate);
+        Double totalExpense = categoryData.values().stream().mapToDouble(Double::doubleValue).sum();
 
-        Map<String, Double> result = new HashMap<>();
+        Map<String, Object> result = new HashMap<>();
         result.put("totalExpense", totalExpense);
+        result.put("categoryData", categoryData);
 
         return ResponseEntity.ok(result);
     }

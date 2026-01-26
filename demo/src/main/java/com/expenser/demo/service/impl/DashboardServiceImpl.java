@@ -48,7 +48,22 @@ public class DashboardServiceImpl implements DashboardService {
 
         Map<String, Double> map = new HashMap<>();
         for (Object[] row : result) {
-            map.put((String) row[0], (Double) row[1]);
+            String categoryName = row[0] != null ? (String) row[0] : "Other";
+            map.put(categoryName, (Double) row[1]);
+        }
+
+        return map;
+    }
+
+    @Override
+    public Map<String, Double> getCategoryWiseExpenseByDate(Long userId, java.time.LocalDate date) {
+
+        List<Object[]> result = expenseRepository.getCategoryWiseExpenseByDate(userId, date);
+
+        Map<String, Double> map = new HashMap<>();
+        for (Object[] row : result) {
+            String categoryName = row[0] != null ? (String) row[0] : "Other";
+            map.put(categoryName, (Double) row[1]);
         }
 
         return map;
