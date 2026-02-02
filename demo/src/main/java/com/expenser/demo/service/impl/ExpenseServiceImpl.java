@@ -78,4 +78,40 @@ public class ExpenseServiceImpl implements ExpenseService {
         Double total = expenseRepository.getTotalExpenseByDate(userId, date);
         return total != null ? total : 0.0;
     }
+
+    @Override
+    public void updateExpense(Long expenseId, ExpenseDTO dto) {
+        Expense expense = expenseRepository.findById(expenseId)
+                .orElseThrow(() -> new RuntimeException("Expense not found"));
+
+        User user = expense.getUser();
+        Double oldAmount = expense.getAmount();
+        Double newAmount = dto.getAmount();
+
+        // 1. Revert old amount from user balance
+        user.setBalance(user.getBalance() + oldAmount);
+
+        // 2. Update Expense details
+        expense.setAmount(newAmount);
+        expense.setDate(dto.getDate());
+        
+        // Update Category if changed
+        String categoryName = dto.getCategory().trim().toLowerCase();
+        if (!expense.getCategory().getName().equalsIgnoreCase(categoryName)) {
+             Category category = categoryRepository
+                .findByNameIgnoreCase(categoryName)
+                .orElseGet(() -> {
+                    Category newCategory = new Category();
+                    newCategory.setName(categoryName);
+                    return categoryRepository.save(newCategory);
+                });
+             expense.setCategory(category);
+        }
+
+        expenseRepository.save(expense);
+
+        // 3. Deduct new amount from user balance
+        user.setBalance(user.getBalance() - newAmount);
+        userRepository.save(user);
+    }
 }

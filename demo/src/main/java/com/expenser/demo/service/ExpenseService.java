@@ -14,4 +14,6 @@ public interface ExpenseService {
     List<Expense> getUserExpensesByDate(Long userId, LocalDate date);
 
     Double getTotalExpenseByDate(Long userId, LocalDate date);
+
+    void updateExpense(Long expenseId, ExpenseDTO expenseDTO);
 }

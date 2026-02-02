@@ -37,6 +37,7 @@ public class DashboardServiceImpl implements DashboardService {
         dto.setExpenses(totalExpense);
         dto.setBalance(user.getBalance());
         dto.setSavings(user.getSalary() - totalExpense);
+        dto.setPremium(user.isPremium());
 
         return dto;
     }

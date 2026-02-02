@@ -25,12 +25,13 @@ public class User {
 
     private Double salary;
     private Double balance;
+    private boolean isPremium = false;
 
     public User() {
     }
 
 
-    public User(Long id, String name, String email, String password, String profilePic, Double salary, Double balance) {
+    public User(Long id, String name, String email, String password, String profilePic, Double salary, Double balance, boolean isPremium) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -38,6 +39,15 @@ public class User {
         this.profilePic = profilePic;
         this.salary = salary;
         this.balance = balance;
+        this.isPremium = isPremium;
+    }
+
+    public boolean isPremium() {
+        return isPremium;
+    }
+
+    public void setPremium(boolean premium) {
+        isPremium = premium;
     }
 
 

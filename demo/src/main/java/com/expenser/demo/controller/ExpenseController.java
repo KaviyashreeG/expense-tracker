@@ -80,4 +80,14 @@ public class ExpenseController {
 
         return ResponseEntity.ok(result);
     }
+
+    // ✅ Update expense
+    @org.springframework.web.bind.annotation.PutMapping("/{expenseId}")
+    public ResponseEntity<String> updateExpense(
+            @PathVariable Long expenseId,
+            @RequestBody ExpenseDTO dto) {
+        
+        expenseService.updateExpense(expenseId, dto);
+        return ResponseEntity.ok("Expense updated successfully");
+    }
 }
